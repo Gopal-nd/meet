@@ -36,7 +36,7 @@ function Tabs(props: React.PropsWithChildren<{}>) {
 
   console.log('tabIndex', tabIndex);
   console.log(tabs)
-  console.log(props.children[tabIndex])
+
   return (
     <div className={styles.tabContainer}>
       <div className={styles.tabSelect}>{tabs}</div>
