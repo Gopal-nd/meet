@@ -54,6 +54,8 @@ export function PageClientImpl(props: {
     undefined,
   );
 
+
+  // retrun the connectionDetails
   const handlePreJoinSubmit = React.useCallback(async (values: LocalUserChoices) => {
     setPreJoinChoices(values);
     const url = new URL(CONN_DETAILS_ENDPOINT, window.location.origin);
@@ -100,6 +102,7 @@ function VideoConferenceComponent(props: {
   };
 }) {
   const keyProvider = new ExternalE2EEKeyProvider();
+  console.log(import.meta.url, 'key provider', keyProvider);
   const { worker, e2eePassphrase } = useSetupE2EE();
   const e2eeEnabled = !!(e2eePassphrase && worker);
   console.log('video details worker', worker,"e2ee", e2eePassphrase,"key provider", keyProvider);
@@ -135,9 +138,11 @@ function VideoConferenceComponent(props: {
       singlePeerConnection: true,
     };
   }, [props.userChoices, props.options.hq, props.options.codec]);
+  console.log('room options', roomOptions);
 
   const room = React.useMemo(() => new Room(roomOptions), []);
 
+  // encryption
   React.useEffect(() => {
     if (e2eeEnabled) {
       keyProvider

@@ -14,6 +14,8 @@ function Tabs(props: React.PropsWithChildren<{}>) {
     const tab = index === 1 ? 'custom' : 'demo';
     router.push(`/?tab=${tab}`);
   }
+  console.log(React.Children)
+  console.log(props.children)
 
   let tabs = React.Children.map(props.children, (child, index) => {
     return (
@@ -32,6 +34,9 @@ function Tabs(props: React.PropsWithChildren<{}>) {
     );
   });
 
+  console.log('tabIndex', tabIndex);
+  console.log(tabs)
+  console.log(props.children[tabIndex])
   return (
     <div className={styles.tabContainer}>
       <div className={styles.tabSelect}>{tabs}</div>
@@ -45,6 +50,10 @@ function DemoMeetingTab(props: { label: string }) {
   const router = useRouter();
   const [e2ee, setE2ee] = useState(false);
   const [sharedPassphrase, setSharedPassphrase] = useState(randomString(64));
+  console.log('DemoMeetingTab render', { e2ee, sharedPassphrase });
+  console.log('encoded passphrase', encodePassphrase(sharedPassphrase))
+  console.log(sharedPassphrase.length)
+  console.log(generateRoomId())
   const startMeeting = () => {
     if (e2ee) {
       router.push(`/rooms/${generateRoomId()}#${encodePassphrase(sharedPassphrase)}`);
@@ -165,18 +174,7 @@ export default function Page() {
     <>
       <main className={styles.main} data-lk-theme="default">
         <div className="header">
-          <img src="/images/livekit-meet-home.svg" alt="LiveKit Meet" width="360" height="45" />
-          <h2>
-            Open source video conferencing app built on{' '}
-            <a href="https://github.com/livekit/components-js?ref=meet" rel="noopener">
-              LiveKit&nbsp;Components
-            </a>
-            ,{' '}
-            <a href="https://livekit.io/cloud?ref=meet" rel="noopener">
-              LiveKit&nbsp;Cloud
-            </a>{' '}
-            and Next.js.
-          </h2>
+    
         </div>
         <Suspense fallback="Loading">
           <Tabs>
@@ -185,17 +183,7 @@ export default function Page() {
           </Tabs>
         </Suspense>
       </main>
-      <footer data-lk-theme="default">
-        Hosted on{' '}
-        <a href="https://livekit.io/cloud?ref=meet" rel="noopener">
-          LiveKit Cloud
-        </a>
-        . Source code on{' '}
-        <a href="https://github.com/livekit/meet?ref=meet" rel="noopener">
-          GitHub
-        </a>
-        .
-      </footer>
+  
     </>
   );
 }

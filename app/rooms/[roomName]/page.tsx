@@ -22,6 +22,8 @@ export default async function Page({
       : 'vp9';
   const hq = _searchParams.hq === 'true' ? true : false;
 
+  console.log('Page render',_params.roomName, _searchParams.region, hq, codec);
+
   return (
     <PageClientImpl
       roomName={_params.roomName}
